@@ -52,8 +52,8 @@ public class MainActivity extends AppCompatActivity {
     @Override
     public boolean onCreateOptionsMenu(Menu menu){ //mano meniu parinktys
         Log.d(TAG, "MainActivity: Meniu iškviestas");
-        menu.add("Sukurti");
-        menu.add("Ištrinti");
+        menu.add(R.string.menu_add);
+        menu.add(R.string.menu_delete);
         return true;
     }
 
