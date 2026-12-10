@@ -1,6 +1,9 @@
 package com.example.notes;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.widget.ListView;
 import android.widget.TextView;
 
@@ -21,15 +24,24 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-
-        listView = findViewById(R.id.notesListView);
-        TextView emptyView = findViewById(R.id.emptyText);
-        listView.setEmptyView(emptyView);
-
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+        listView = findViewById(R.id.listView);
     }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu){
+        menu.add("Sukurti");
+        menu.add("Ištrinti");
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getTitle().equals("Sukurti")) {
+            startActivity(new Intent(this, AddNoteActivity.class));
+        } else {
+            startActivity(new Intent(this, DeleteNoteActivity.class));
+        }
+        return true;
+    }
+
 }
